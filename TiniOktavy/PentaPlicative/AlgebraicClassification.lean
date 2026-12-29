@@ -54,4 +54,8 @@ theorem multiplication_has_absorbing_element :
   · exact zero_mul
   · exact mul_zero
 
+/-- Associativity predicate for Model A addition. -/
+public abbrev ModelAAddAssociative : Prop :=
+  ∀ a b c : PentaValue, add (add a b) c = add a (add b c)
+
 end TiniOktavy.PentaPlicative

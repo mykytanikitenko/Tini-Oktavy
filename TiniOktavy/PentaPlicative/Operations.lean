@@ -78,4 +78,18 @@ theorem mul_value_nonneg (a b : PentaNumber) : 0 ≤ a.value * b.value := by
 theorem addition_equal_annihilates (a b : PentaNumber) (h : magnitudeSq a = magnitudeSq b) :
     add (some a) (some b) = none := by exact equal_magnitude_annihilation a b h
 
+/-- Model A addition is not associative. -/
+theorem not_add_assoc : ¬∀ a b c : PentaValue, add (add a b) c = add a (add b c) := by
+  intro h
+  let a : PentaNumber := ⟨0, 2, by norm_num⟩
+  let b : PentaNumber := ⟨0, 2, by norm_num⟩
+  let c : PentaNumber := ⟨0, 1, by norm_num⟩
+  have hleft : add (add (some a) (some b)) (some c) = some c := by
+    norm_num [add, magnitudeSq, a, b, c]
+  have hright : add (some a) (add (some b) (some c)) = none := by
+    norm_num [add, magnitudeSq, a, b, c]
+  have habc := h (some a) (some b) (some c)
+  rw [hleft, hright] at habc
+  cases habc
+
 end TiniOktavy.PentaPlicative

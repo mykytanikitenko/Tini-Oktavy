@@ -1,7 +1,9 @@
 module
 
 public import Mathlib
+public import TiniOktavy.PentaPlicative.AlgebraicClassification
 public import TiniOktavy.PentaPlicative.Basic
+public import TiniOktavy.PentaPlicative.DistributiveStructure
 public import TiniOktavy.PentaPlicative.Operations
 
 public section
@@ -101,5 +103,15 @@ theorem add_nonassociative_example :
   rw [experiment01_left, experiment01_right]
   intro h
   injection h
+
+/-- Model A addition is not associative. -/
+theorem not_add_associative : ¬ModelAAddAssociative := by
+  intro h
+  have hEq :
+    add (add (some elementA) (some elementB)) (some elementC) =
+      add (some elementA) (add (some elementB) (some elementC)) :=
+    h (some elementA) (some elementB) (some elementC)
+  rw [experiment01_left, experiment01_right] at hEq
+  cases hEq
 
 end TiniOktavy.PentaPlicative
