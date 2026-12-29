@@ -89,3 +89,31 @@ example (a b : PentaValue) :
 example (a b : PentaValue) :
     TiniOktavy.PentaPlicative.add a b = TiniOktavy.PentaPlicative.add b a := by
   exact TiniOktavy.PentaPlicative.add_comm a b
+
+/-! ## Structural consistency audit -/
+
+-- Verify the complete multiplicative hierarchy
+#synth Monoid PentaValue
+
+#synth CommMonoid PentaValue
+
+#synth MonoidWithZero PentaValue
+
+#synth CommMonoidWithZero PentaValue
+
+-- Verify that zero is absorbing for standard multiplication
+example (a : PentaValue) : (0 : PentaValue) * a = 0 := by exact MulZeroClass.zero_mul a
+
+example (a : PentaValue) : a * (0 : PentaValue) = 0 := by exact MulZeroClass.mul_zero a
+
+-- Verify compatibility of standard and custom multiplication
+example (a b : PentaValue) : a * b = TiniOktavy.PentaPlicative.mul a b := by rfl
+
+-- Verify compatibility of standard and custom zero
+example : (0 : PentaValue) = TiniOktavy.PentaPlicative.zero := by rfl
+
+-- Verify multiplicative identity and absorbing zero coexist
+example (a : PentaValue) :
+    (1 : PentaValue) * a = a ∧
+      a * (1 : PentaValue) = a ∧ (0 : PentaValue) * a = 0 ∧ a * (0 : PentaValue) = 0 := by
+  exact ⟨one_mul a, mul_one a, MulZeroClass.zero_mul a, MulZeroClass.mul_zero a⟩
