@@ -105,7 +105,7 @@ theorem add_nonassociative_example :
   injection h
 
 /-- Model A addition is not associative. -/
-theorem not_add_associative : ¬ModelAAddAssociative := by
+theorem nonassociativity_witness : ¬ModelAAddAssociative := by
   intro h
   have hEq :
     add (add (some elementA) (some elementB)) (some elementC) =

@@ -67,8 +67,10 @@ theorem add_equal_lower_magnitudes (a b c : PentaNumber) (hab : magnitudeSq a > 
 
 /--
 Equal magnitudes of a and b cause annihilation.
-Since b dominates c, the right grouping survives as a,
-while the left grouping returns c.
+Since b dominates c, the right grouping first returns b
+and then annihilates against a.
+The left grouping first annihilates a and b,
+then returns c.
 -/
 theorem add_nonassociative_of_tie (a b c : PentaNumber) (hab : magnitudeSq a = magnitudeSq b)
     (hc : magnitudeSq a > magnitudeSq c) :

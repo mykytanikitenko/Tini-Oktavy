@@ -144,4 +144,20 @@ theorem mul_self_value (a : PentaNumber) :
   · rfl
   · ring
 
+/-- Multiplication is not a group operation on PentaValue. -/
+theorem multiplication_not_group : ¬∀ a : PentaValue, ∃ b : PentaValue, mul a b = some one := by
+  intro h
+  let z : PentaNumber := ⟨0, 0, by norm_num⟩
+  obtain ⟨b, hb⟩ := h (some z)
+  cases b with
+  | none => simp [mul] at hb
+  | some
+    b =>
+    have hv : z.value * b.value = one.value := congrArg PentaNumber.value (Option.some.inj hb)
+    norm_num [z, one] at hv
+
+/-- A present value with scalar zero annihilates multiplication. -/
+theorem mul_zero_scalar (a : PentaNumber) (h : a.value = 0) :
+    mul (some a) (some a) = some ⟨addLabel a.label a.label, 0, by norm_num [h]⟩ := by simp [mul, h]
+
 end TiniOktavy.PentaPlicative
