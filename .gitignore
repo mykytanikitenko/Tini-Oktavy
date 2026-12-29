@@ -1,0 +1,37 @@
+
+# Nix
+.direnv/
+result
+result-*
+
+# Lean / Lake build artifacts
+.lake/
+*.olean
+*.ilean
+*.c
+*.o
+*.a
+
+# Lean generated files
+lake.trace
+
+# Editor configurations
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.log
+.cache/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
