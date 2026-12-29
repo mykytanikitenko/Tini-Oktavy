@@ -62,11 +62,8 @@ theorem not_associative :
 theorem not_idempotent : ∃ a : PentaNumber, add (some a) (some a) ≠ some a := by
   exact ⟨witnessA, add_self_ne_some witnessA⟩
 
-/-! ## 5. Cancellation investigation -/
-
-/-- A conditional logical dichotomy for magnitudes. -/
-theorem add_left_cancel_of_equal_outputs (a b c : PentaNumber)
-    (h : add (some a) (some c) = add (some b) (some c)) :
+/-- Magnitudes always satisfy equality or inequality. -/
+theorem magnitude_eq_or_ne (a b : PentaNumber) :
     magnitudeSq a = magnitudeSq b ∨ magnitudeSq a ≠ magnitudeSq b := by exact Classical.em _
 
 end TiniOktavy.PentaPlicative
