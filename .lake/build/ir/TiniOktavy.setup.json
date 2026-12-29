@@ -1,0 +1,9 @@
+{"plugins": [],
+ "package": "tini_oktavy",
+ "options": {},
+ "name": "TiniOktavy",
+ "isModule": false,
+ "importArts":
+ {"TiniOktavy.Basic":
+  [["/var/home/fathomio/Projects-v2/main/mykytanikitenko/Tini-Oktavy/main/.lake/build/lib/lean/TiniOktavy/Basic.olean"]]},
+ "dynlibs": []}

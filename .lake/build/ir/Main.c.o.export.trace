@@ -1,0 +1,18 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs": "dcdc8e9107638721.o",
+ "log":
+ [{"message":
+   ".> /var/home/fathomio/.elan/toolchains/leanprover--lean4---v4.37.1/bin/cc -c -o /var/home/fathomio/Projects-v2/main/mykytanikitenko/Tini-Oktavy/main/.lake/build/ir/Main.c.o.export /var/home/fathomio/Projects-v2/main/mykytanikitenko/Tini-Oktavy/main/.lake/build/ir/Main.c -I /var/home/fathomio/.elan/toolchains/leanprover--lean4---v4.37.1/include -fstack-clash-protection -ffp-contract=off -fdata-sections -ffunction-sections -fPIC -fvisibility=hidden -Wno-unused-command-line-argument -O3 -DNDEBUG -DLEAN_EXPORTING",
+   "level": "trace"}],
+ "inputs":
+ [["Main:c",
+   [["/var/home/fathomio/Projects-v2/main/mykytanikitenko/Tini-Oktavy/main/.lake/build/ir/Main.c",
+     "22008b3fe68bd3b3"],
+    ["Lean 4.37.1, commit 6be762c4573d467cf3159beda61a8e74cc269a36",
+     "485c9e081f019b16"]]],
+  ["Lean 4.37.1, commit 6be762c4573d467cf3159beda61a8e74cc269a36",
+   "485c9e081f019b16"],
+  ["traceArgs: #[-O3, -DNDEBUG, -DLEAN_EXPORTING]", "c1efb66122fb2b9a"],
+  ["x86_64-unknown-linux-gnu", "53a0e8937c307c28"]],
+ "depHash": "b3be0442d9946588"}

@@ -1,0 +1,21 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs": "d8d7642bd54297db",
+ "log":
+ [{"message":
+   ".> /var/home/fathomio/.elan/toolchains/leanprover--lean4---v4.37.1/bin/cc -o /var/home/fathomio/Projects-v2/main/mykytanikitenko/Tini-Oktavy/main/.lake/build/bin/tini_oktavy @/var/home/fathomio/Projects-v2/main/mykytanikitenko/Tini-Oktavy/main/.lake/build/bin/tini_oktavy.rsp",
+   "level": "trace"}],
+ "inputs":
+ [["Main:linkInfo",
+   [["Module.moreLinkObjs",
+     [["/var/home/fathomio/Projects-v2/main/mykytanikitenko/Tini-Oktavy/main/.lake/build/ir/Main.c.o.export",
+       "dcdc8e9107638721"],
+      ["/var/home/fathomio/Projects-v2/main/mykytanikitenko/Tini-Oktavy/main/.lake/build/ir/TiniOktavy/Basic.c.o.export",
+       "32cf5127d629599e"]]],
+    ["Module.moreLinkLibs", "00000000000006bb"],
+    ["Module.moreLinkArgs: #[]", "00000000000006bb"]]],
+  ["LeanExe.exeOnlyLinkArgs: #[]", "00000000000006bb"],
+  ["Lean 4.37.1, commit 6be762c4573d467cf3159beda61a8e74cc269a36",
+   "485c9e081f019b16"],
+  ["x86_64-unknown-linux-gnu", "53a0e8937c307c28"]],
+ "depHash": "e09cd8c15726e082"}

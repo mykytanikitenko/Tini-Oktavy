@@ -1,0 +1,32 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs":
+ {"o": ["a67519ac6e83e5c0.olean"],
+  "m": false,
+  "i": "b48f09e2ed5d7fe0.ilean",
+  "c": "22008b3fe68bd3b3.c"},
+ "log":
+ [{"message":
+   ".> LEAN_PATH=/var/home/fathomio/Projects-v2/main/mykytanikitenko/Tini-Oktavy/main/.lake/build/lib/lean /var/home/fathomio/.elan/toolchains/leanprover--lean4---v4.37.1/bin/lean /var/home/fathomio/Projects-v2/main/mykytanikitenko/Tini-Oktavy/main/Main.lean -o /var/home/fathomio/Projects-v2/main/mykytanikitenko/Tini-Oktavy/main/.lake/build/lib/lean/Main.olean -i /var/home/fathomio/Projects-v2/main/mykytanikitenko/Tini-Oktavy/main/.lake/build/lib/lean/Main.ilean -c /var/home/fathomio/Projects-v2/main/mykytanikitenko/Tini-Oktavy/main/.lake/build/ir/Main.c --setup /var/home/fathomio/Projects-v2/main/mykytanikitenko/Tini-Oktavy/main/.lake/build/ir/Main.setup.json --json",
+   "level": "trace"}],
+ "inputs":
+ [["deps",
+   [["tini_oktavy/tini_oktavy:extraDep", "3bbcb9642bf89ff6"],
+    ["imports",
+     [["TiniOktavy.Basic transitive imports (legacy)", "00000000000006bb"],
+      ["TiniOktavy.Basic:importAllArts", "4295b6119f178098"]]]]],
+  ["libs",
+   [["import dynlibs", "00000000000006bb"],
+    ["package external libraries", "00000000000006bb"],
+    ["module dynlibs", "00000000000006bb"],
+    ["module plugins", "00000000000006bb"]]],
+  ["Lean 4.37.1, commit 6be762c4573d467cf3159beda61a8e74cc269a36",
+   "485c9e081f019b16"],
+  ["/var/home/fathomio/Projects-v2/main/mykytanikitenko/Tini-Oktavy/main/Main.lean",
+   "7a0369196fb16aa1"],
+  ["options", "00000000000006bb"],
+  ["isModule: false", "feefd2a0d3a1847e"],
+  ["Module.name: Main", "f2a1fd945cf30c62"],
+  ["Package.id?: (some tini_oktavy)", "805c4ffb088d27ab"],
+  ["Module.leanArgs: #[]", "00000000000006bb"]],
+ "depHash": "5b9f28a1e2b1ad0f"}
