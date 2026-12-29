@@ -1,0 +1,10 @@
+name = "tini_oktavy"
+version = "0.1.0"
+defaultTargets = ["TiniOktavy"]
+
+[[lean_lib]]
+name = "TiniOktavy"
+
+[[lean_exe]]
+name = "tini_oktavy"
+root = "Main"
