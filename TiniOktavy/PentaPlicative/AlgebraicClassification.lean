@@ -58,4 +58,10 @@ theorem multiplication_has_absorbing_element :
 public abbrev ModelAAddAssociative : Prop :=
   ∀ a b c : PentaValue, add (add a b) c = add a (add b c)
 
+/-- Model A addition is not associative. -/
+theorem addition_is_not_associative : ¬ModelAAddAssociative := by exact not_add_assoc
+
+/-- Model A addition is commutative. -/
+theorem addition_is_commutative : ∀ a b : PentaValue, add a b = add b a := by exact add_comm
+
 end TiniOktavy.PentaPlicative
