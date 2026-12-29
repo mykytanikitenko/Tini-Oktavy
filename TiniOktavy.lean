@@ -1,1 +1,2 @@
+import TiniOktavy.PentaPlicative.Associativity
 import TiniOktavy.PentaPlicative.NonAssociativity
