@@ -1,7 +1,7 @@
 import TiniOktavy.PentaPlicative.AlgebraicClassification
 import TiniOktavy.PentaPlicative.AlgebraicStructure
-import TiniOktavy.PentaPlicative.CommMonoid
 import TiniOktavy.PentaPlicative.NonAssociativity
+import TiniOktavy.PentaPlicative.ZeroIntegration
 
 open TiniOktavy.PentaPlicative
 
@@ -26,3 +26,27 @@ example (a : PentaValue) : a * (1 : PentaValue) = a := by exact mul_one a
 example (a b : PentaValue) :
     TiniOktavy.PentaPlicative.mul a b = TiniOktavy.PentaPlicative.mul b a := by
   exact TiniOktavy.PentaPlicative.mul_comm a b
+
+example (a : PentaValue) : (0 : PentaValue) * a = 0 := by exact MulZeroClass.zero_mul a
+
+example (a : PentaValue) : a * (0 : PentaValue) = 0 := by exact MulZeroClass.mul_zero a
+
+-- Verify multiplicative typeclass instances
+#synth One PentaValue
+
+#synth Mul PentaValue
+
+#synth Monoid PentaValue
+
+#synth CommMonoid PentaValue
+
+-- Verify zero integration
+#synth Zero PentaValue
+
+#synth MulZeroClass PentaValue
+
+#synth MulZeroOneClass PentaValue
+
+#synth MonoidWithZero PentaValue
+
+#synth CommMonoidWithZero PentaValue
