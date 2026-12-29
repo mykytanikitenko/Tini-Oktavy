@@ -50,6 +50,8 @@
 
               # Build utilities
               gnumake
+
+              coreutils
             ];
 
             # Enter Fish automatically
