@@ -1,2 +1,3 @@
 import TiniOktavy.PentaPlicative.Commutativity
+import TiniOktavy.PentaPlicative.Idempotence
 import TiniOktavy.PentaPlicative.NonAssociativity
