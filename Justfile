@@ -150,31 +150,50 @@ default:
     or fail "Nix flake validation failed"
 
     # --------------------------------------------------------
-    # 7. Lean formatting and linting
+    # Lean formatting, linting and compilation
     # --------------------------------------------------------
 
     echo ""
-    echo "==> Checking Lean formatter"
+    echo "==> Preparing Mathlib cache"
 
-    if lake exe lean-fmt --help >/dev/null 2>&1
-        echo "==> Formatting Lean"
+    lake exe cache get
+    or fail "Mathlib cache preparation failed"
 
-        lake exe lean-fmt format
-        or fail "Lean formatting failed"
+    echo ""
+    echo "==> Checking Lean compilation"
 
-        echo "==> Checking Lean formatting"
+    lake build
+    or fail "Lean compilation failed"
 
-        lake exe lean-fmt format --check
-        or fail "Lean formatting check failed"
+    echo ""
+    echo "==> Formatting Lean"
 
-        echo "==> Running Lean linter"
+    lake exe lean-fmt format
+    or fail "Lean formatting failed"
 
-        lake exe lean-fmt check
-        or fail "Lean linting failed"
-    else
-        echo "WARNING: lean-fmt is not installed."
-        echo "Lean formatting and linting skipped."
-    end
+    echo ""
+    echo "==> Checking Lean formatting"
+
+    lake exe lean-fmt format --check
+    or fail "Lean formatting verification failed"
+
+    echo ""
+    echo "==> Running Lean linter"
+
+    lake exe lean-fmt check
+    or fail "Lean linting failed"
+
+    echo ""
+    echo "==> Verifying final Lean build"
+
+    lake build
+    or fail "Final Lean build failed"
+
+    echo ""
+    echo "==> Running Tini-Oktavy"
+
+    lake exe tini_oktavy
+    or fail "Tini-Oktavy execution failed"
 
     # --------------------------------------------------------
     # 8. Prepare Mathlib cache

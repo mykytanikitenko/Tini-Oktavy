@@ -1,0 +1,81 @@
+module
+
+public import Mathlib
+public import TiniOktavy.PentaPlicative.Basic
+
+public section
+
+namespace TiniOktavy.PentaPlicative
+
+/-!
+# Penta-Plicative Operations
+
+Formal properties of Model A and Penta-Cayley multiplication.
+-/
+
+/-! ## Addition -/
+
+/-- Z is a left neutral element for addition. -/
+theorem zero_add (a : PentaValue) : add zero a = a := by cases a <;> simp [add, zero]
+
+/-- Z is a right neutral element for addition. -/
+theorem add_zero (a : PentaValue) : add a zero = a := by cases a <;> simp [add, zero]
+
+/-- Equal squared magnitudes cause annihilation. -/
+theorem equal_magnitude_annihilation (a b : PentaNumber) (h : magnitudeSq a = magnitudeSq b) :
+    add (some a) (some b) = zero := by simp [add, zero, h]
+
+/-- Addition is commutative. -/
+theorem add_comm (a b : PentaValue) : add a b = add b a := by
+  cases a with
+  | none =>
+    cases b with
+    | none => rfl
+    | some b => simp [add]
+  | some a =>
+    cases b with
+    | none => simp [add]
+    | some b =>
+      simp only [add]
+      by_cases h₁ : magnitudeSq a > magnitudeSq b
+      · have h₂ : ¬magnitudeSq b > magnitudeSq a := by linarith
+        simp [h₁, h₂]
+      · by_cases h₂ : magnitudeSq b > magnitudeSq a
+        · simp [h₁, h₂]
+        · have h₃ : magnitudeSq a = magnitudeSq b := by
+            have h₄ := le_of_not_gt h₁
+            have h₅ := le_of_not_gt h₂
+            linarith
+          simp [h₃]
+
+/-! ## Multiplication -/
+
+/-- Z annihilates multiplication on the left. -/
+theorem zero_mul (a : PentaValue) : mul zero a = zero := by cases a <;> simp [mul, zero]
+
+/-- Z annihilates multiplication on the right. -/
+theorem mul_zero (a : PentaValue) : mul a zero = zero := by cases a <;> simp [mul, zero]
+
+/-! ## Label properties -/
+
+/-- Multiplication adds cyclic labels. -/
+theorem mul_label (a b : PentaNumber) :
+    (mul (some a) (some b)).map PentaNumber.label = some (addLabel a.label b.label) := by simp [mul]
+
+/-- Multiplication of labels is commutative. -/
+theorem mul_label_comm (a b : PentaNumber) :
+    addLabel a.label b.label = addLabel b.label a.label := by exact addLabel_comm a.label b.label
+
+/-! ## Scalar properties -/
+
+/-- Multiplication preserves nonnegative values. -/
+theorem mul_value_nonneg (a b : PentaNumber) : 0 ≤ a.value * b.value := by
+  exact mul_nonneg a.value_nonneg b.value_nonneg
+
+/-! ## Structural observations -/
+
+/-- Equal magnitudes produce the annihilation state. -/
+theorem addition_equal_annihilates (a b : PentaNumber) (h : magnitudeSq a = magnitudeSq b) :
+    add (some a) (some b) = none := by exact equal_magnitude_annihilation a b h
+
+end TiniOktavy.PentaPlicative

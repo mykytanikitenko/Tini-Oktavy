@@ -1,1 +1,1 @@
-import TiniOktavy.Basic
+import TiniOktavy.PentaPlicative.Operations
