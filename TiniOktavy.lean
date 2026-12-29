@@ -1,3 +1,3 @@
+import TiniOktavy.PentaPlicative.AlgebraicClassification
 import TiniOktavy.PentaPlicative.AlgebraicStructure
-import TiniOktavy.PentaPlicative.DistributiveStructure
 import TiniOktavy.PentaPlicative.NonAssociativity

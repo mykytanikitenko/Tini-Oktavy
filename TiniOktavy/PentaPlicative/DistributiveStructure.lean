@@ -21,10 +21,10 @@ theorem mul_zero_add (a : PentaValue) : mul a (add zero zero) = zero := by
 
 /-! Candidate distributivity -/
 
-def LeftDistributive : Prop :=
+public abbrev LeftDistributive : Prop :=
   ∀ a b c : PentaValue, mul a (add b c) = add (mul a b) (mul a c)
 
-def RightDistributive : Prop :=
+public abbrev RightDistributive : Prop :=
   ∀ a b c : PentaValue, mul (add a b) c = add (mul a c) (mul b c)
 
 /-! Equal magnitude annihilation -/
