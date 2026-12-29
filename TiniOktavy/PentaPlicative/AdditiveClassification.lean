@@ -45,4 +45,8 @@ theorem modelA_not_associative : ¬ModelAAddAssociative := by exact not_add_asso
 theorem not_add_associative : ¬∀ a b c : PentaValue, add (add a b) c = add a (add b c) := by
   exact not_add_assoc
 
+/-- Model A satisfies neither distributive law. -/
+theorem modelA_has_no_distributivity : ¬LeftDistributive ∧ ¬RightDistributive := by
+  exact ⟨not_left_distributive, not_right_distributive⟩
+
 end TiniOktavy.PentaPlicative
