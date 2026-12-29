@@ -26,4 +26,32 @@ theorem not_both_distributive : ¬(LeftDistributive ∧ RightDistributive) := by
   intro h
   exact not_left_distributive h.1
 
+/-- Multiplication is commutative. -/
+theorem multiplication_is_commutative : ∀ a b : PentaValue, mul a b = mul b a :=
+  mul_comm
+
+/-- Multiplication is associative. -/
+theorem multiplication_is_associative : ∀ a b c : PentaValue, mul (mul a b) c = mul a (mul b c) :=
+  mul_assoc
+
+/-- Multiplication has a two-sided identity. -/
+theorem multiplication_has_identity :
+    ∃ e : PentaValue, (∀ a, mul e a = a) ∧ (∀ a, mul a e = a) := by
+  refine ⟨some one, ?_, ?_⟩
+  · intro a
+    cases a with
+    | none => rfl
+    | some x => exact mul_one_left x
+  · intro a
+    cases a with
+    | none => rfl
+    | some x => exact mul_one_right x
+
+/-- Multiplication has a two-sided absorbing element. -/
+theorem multiplication_has_absorbing_element :
+    ∃ z : PentaValue, (∀ a, mul z a = z) ∧ (∀ a, mul a z = z) := by
+  refine ⟨zero, ?_, ?_⟩
+  · exact zero_mul
+  · exact mul_zero
+
 end TiniOktavy.PentaPlicative
