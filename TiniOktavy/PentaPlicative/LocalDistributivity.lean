@@ -70,4 +70,29 @@ theorem right_distributive_of_right_none (a b : PentaValue) : RightLocalDistribu
   rw [mul_none_right, mul_none_right, mul_none_right]
   rfl
 
+private theorem sq_eq_sq_iff_eq (x y : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y) : x ^ 2 = y ^ 2 ↔ x = y := by
+  constructor
+  · intro h
+    nlinarith
+  · intro h
+    rw [h]
+
+/-- Multiplication by a positive real number preserves strict order. -/
+private theorem mul_lt_mul_iff_of_pos_left (x y z : ℝ) (hx : 0 < x) : x * y < x * z ↔ y < z := by
+  constructor
+  · intro h
+    by_contra h'
+    have hz : z ≤ y := le_of_not_gt h'
+    have hle : x * z ≤ x * y := mul_le_mul_of_nonneg_left hz (le_of_lt hx)
+    linarith
+  · intro h
+    exact mul_lt_mul_of_pos_left h hx
+
+/-- Squared multiplication by a positive scalar preserves strict order. -/
+private theorem mul_sq_lt_mul_sq_iff (x y z : ℝ) (hx : 0 < x) :
+    (x * y) ^ 2 < (x * z) ^ 2 ↔ y ^ 2 < z ^ 2 := by
+  rw [mul_pow, mul_pow]
+  have hsq : 0 < x ^ 2 := by positivity
+  exact mul_lt_mul_iff_of_pos_left (x ^ 2) (y ^ 2) (z ^ 2) hsq
+
 end TiniOktavy.PentaPlicative
