@@ -92,4 +92,18 @@ theorem no_add_comm_monoid :
   rintro ⟨inst, h_add⟩
   exact no_modelA_add_semigroup inst.toAddCommSemigroup.toAddSemigroup h_add
 
+/-- No AddMonoid structure can use Model A addition. -/
+theorem no_add_monoid :
+    ¬∃ inst : AddMonoid PentaValue,
+        @Add.add PentaValue inst.toAdd = TiniOktavy.PentaPlicative.add := by
+  rintro ⟨inst, h_add⟩
+  exact no_modelA_add_semigroup inst.toAddSemigroup h_add
+
+/-- No AddCommSemigroup structure can use Model A addition. -/
+theorem no_add_comm_semigroup :
+    ¬∃ inst : AddCommSemigroup PentaValue,
+        @Add.add PentaValue inst.toAdd = TiniOktavy.PentaPlicative.add := by
+  rintro ⟨inst, h_add⟩
+  exact no_modelA_add_semigroup inst.toAddSemigroup h_add
+
 end TiniOktavy.PentaPlicative

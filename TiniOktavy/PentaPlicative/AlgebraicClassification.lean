@@ -64,4 +64,19 @@ theorem addition_is_not_associative : ¬ModelAAddAssociative := by exact not_add
 /-- Model A addition is commutative. -/
 theorem addition_is_commutative : ∀ a b : PentaValue, add a b = add b a := by exact add_comm
 
+/-- Model A addition has a two-sided identity. -/
+theorem addition_has_identity : ∃ e : PentaValue, (∀ a, add e a = a) ∧ (∀ a, add a e = a) := by
+  refine ⟨zero, ?_, ?_⟩
+  · intro a
+    exact zero_add a
+  · intro a
+    exact add_zero a
+
+/-- Model A addition is not idempotent. -/
+theorem addition_is_not_idempotent : ¬∀ a : PentaValue, add a a = a := by exact not_add_idempotent
+
+/-- Model A addition does not satisfy left cancellation. -/
+theorem addition_has_no_left_cancellation : ¬∀ a b c : PentaValue, add a b = add a c → b = c := by
+  exact not_add_left_cancel
+
 end TiniOktavy.PentaPlicative
