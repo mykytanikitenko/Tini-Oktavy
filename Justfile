@@ -146,7 +146,7 @@ default:
     echo ""
     echo "==> Validating Nix environment"
 
-    nix flake check path:.
+    nix flake check path:. --all-systems
     or fail "Nix flake validation failed"
 
     # --------------------------------------------------------
