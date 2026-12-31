@@ -70,6 +70,10 @@ theorem right_distributive_of_right_none (a b : PentaValue) : RightLocalDistribu
   rw [mul_none_right, mul_none_right, mul_none_right]
   rfl
 
+/-!
+## Scalar order lemmas
+-/
+
 private theorem sq_eq_sq_iff_eq (x y : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y) : x ^ 2 = y ^ 2 ↔ x = y := by
   constructor
   · intro h
@@ -94,5 +98,30 @@ private theorem mul_sq_lt_mul_sq_iff (x y z : ℝ) (hx : 0 < x) :
   rw [mul_pow, mul_pow]
   have hsq : 0 < x ^ 2 := by positivity
   exact mul_lt_mul_iff_of_pos_left (x ^ 2) (y ^ 2) (z ^ 2) hsq
+
+/-!
+## Addition of present elements with different values
+-/
+
+/-- Addition selects the first present element when its value is greater. -/
+private theorem add_some_eq_left (a b : PentaNumber) (h : b.value < a.value) :
+    add (some a) (some b) = some a := by
+  have hsq : magnitudeSq b < magnitudeSq a := by
+    unfold magnitudeSq
+    nlinarith [a.value_nonneg, b.value_nonneg, h]
+  simp only [add]
+  have hcond : magnitudeSq a > magnitudeSq b := hsq
+  simp only [ite_eq_left hcond]
+
+/-- Addition selects the second present element when its value is greater. -/
+private theorem add_some_eq_right (a b : PentaNumber) (h : a.value < b.value) :
+    add (some a) (some b) = some b := by
+  have hsq : magnitudeSq a < magnitudeSq b := by
+    unfold magnitudeSq
+    nlinarith [a.value_nonneg, b.value_nonneg, h]
+  simp only [add]
+  have hcond₁ : ¬magnitudeSq a > magnitudeSq b := by exact not_lt.mpr (le_of_lt hsq)
+  have hcond₂ : magnitudeSq b > magnitudeSq a := hsq
+  simp only [ite_eq_right hcond₁, ite_eq_left hcond₂]
 
 end TiniOktavy.PentaPlicative
