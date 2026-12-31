@@ -46,6 +46,10 @@ theorem unitNumber_mul_self : mul (some unitNumber) (some unitNumber) = some uni
   · norm_num [unitNumber, mul, addLabel]
   · norm_num [unitNumber, mul]
 
+/-- Multiplication of the present zero and unit elements. -/
+theorem zeroScalar_mul_unitNumber : mul (some zeroScalar) (some unitNumber) = some zeroScalar := by
+  simp [mul, zeroScalar, unitNumber, addLabel]
+
 /-! ## 3. Necessary conditions -/
 
 /--
