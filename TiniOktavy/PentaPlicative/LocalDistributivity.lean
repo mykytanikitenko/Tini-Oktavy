@@ -74,7 +74,7 @@ theorem right_distributive_of_right_none (a b : PentaValue) : RightLocalDistribu
 ## Scalar order lemmas
 -/
 
-private theorem sq_eq_sq_iff_eq (x y : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y) : x ^ 2 = y ^ 2 ↔ x = y := by
+theorem sq_eq_sq_iff_eq (x y : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y) : x ^ 2 = y ^ 2 ↔ x = y := by
   constructor
   · intro h
     nlinarith
@@ -82,7 +82,7 @@ private theorem sq_eq_sq_iff_eq (x y : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y) : x ^ 
     rw [h]
 
 /-- Multiplication by a positive real number preserves strict order. -/
-private theorem mul_lt_mul_iff_of_pos_left (x y z : ℝ) (hx : 0 < x) : x * y < x * z ↔ y < z := by
+theorem mul_lt_mul_iff_of_pos_left (x y z : ℝ) (hx : 0 < x) : x * y < x * z ↔ y < z := by
   constructor
   · intro h
     by_contra h'
@@ -93,7 +93,7 @@ private theorem mul_lt_mul_iff_of_pos_left (x y z : ℝ) (hx : 0 < x) : x * y < 
     exact mul_lt_mul_of_pos_left h hx
 
 /-- Squared multiplication by a positive scalar preserves strict order. -/
-private theorem mul_sq_lt_mul_sq_iff (x y z : ℝ) (hx : 0 < x) :
+theorem mul_sq_lt_mul_sq_iff (x y z : ℝ) (hx : 0 < x) :
     (x * y) ^ 2 < (x * z) ^ 2 ↔ y ^ 2 < z ^ 2 := by
   rw [mul_pow, mul_pow]
   have hsq : 0 < x ^ 2 := by positivity
@@ -104,7 +104,7 @@ private theorem mul_sq_lt_mul_sq_iff (x y z : ℝ) (hx : 0 < x) :
 -/
 
 /-- Addition selects the first present element when its value is greater. -/
-private theorem add_some_eq_left (a b : PentaNumber) (h : b.value < a.value) :
+theorem add_some_eq_left (a b : PentaNumber) (h : b.value < a.value) :
     add (some a) (some b) = some a := by
   have hsq : magnitudeSq b < magnitudeSq a := by
     unfold magnitudeSq
@@ -114,7 +114,7 @@ private theorem add_some_eq_left (a b : PentaNumber) (h : b.value < a.value) :
   simp only [ite_eq_left hcond]
 
 /-- Addition selects the second present element when its value is greater. -/
-private theorem add_some_eq_right (a b : PentaNumber) (h : a.value < b.value) :
+theorem add_some_eq_right (a b : PentaNumber) (h : a.value < b.value) :
     add (some a) (some b) = some b := by
   have hsq : magnitudeSq a < magnitudeSq b := by
     unfold magnitudeSq
