@@ -1,5 +1,6 @@
 import TiniOktavy.PentaPlicative.AdditiveClassification
 import TiniOktavy.PentaPlicative.AlgebraicSummary
+import TiniOktavy.PentaPlicative.MultiplicativeClassification
 
 open TiniOktavy.PentaPlicative
 
