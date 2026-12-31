@@ -16,7 +16,7 @@ No subtraction or additive inverse is assumed.
 -/
 
 /-- Local associativity of addition at a triple. -/
-def AddAssociativeAt (a b c : PentaValue) : Prop :=
+abbrev AddAssociativeAt (a b c : PentaValue) : Prop :=
   add (add a b) c = add a (add b c)
 
 /-- Local additive associativity defect. -/

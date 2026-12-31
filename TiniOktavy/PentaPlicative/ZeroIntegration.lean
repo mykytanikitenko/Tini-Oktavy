@@ -1,23 +1,23 @@
-import TiniOktavy.PentaPlicative.CommMonoid
-import TiniOktavy.PentaPlicative.MultiplicativeStructure
+module
+
+public import TiniOktavy.PentaPlicative.CommMonoid
+public import TiniOktavy.PentaPlicative.MultiplicativeStructure
+
+public section
 
 namespace TiniOktavy.PentaPlicative
 
--- Standard multiplicative zero
 instance : Zero PentaValue where
   zero := none
 
--- Commutative monoid with absorbing zero
-instance : CommMonoidWithZero PentaValue :=
-  CommMonoidWithZero.mk (zero_mul := by
+instance : CommMonoidWithZero PentaValue where
+  toCommMonoid := instPentaCommMonoid
+  zero := none
+  zero_mul := by
     intro a
-    cases a with
-    | none => rfl
-    | some x => rfl)
-    (mul_zero := by
+    exact mul_none_left a
+  mul_zero := by
     intro a
-    cases a with
-    | none => rfl
-    | some x => rfl)
+    exact mul_none_right a
 
 end TiniOktavy.PentaPlicative

@@ -1,11 +1,9 @@
 import TiniOktavy.PentaPlicative.AdditiveClassification
-import TiniOktavy.PentaPlicative.AdditiveStructureClassification
 import TiniOktavy.PentaPlicative.AlgebraicSummary
-import TiniOktavy.PentaPlicative.Cascades
-import TiniOktavy.PentaPlicative.MultiplicativeStructureClassification
 
 import TiniOktavy.PentaPlicative.LocalDistributivity
 import TiniOktavy.PentaPlicative.OptionLocalDistributivityCharacterization
+import TiniOktavy.PentaPlicative.StructuralClassification
 
 open TiniOktavy.PentaPlicative
 
