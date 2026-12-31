@@ -117,3 +117,13 @@ example (a : PentaValue) :
     (1 : PentaValue) * a = a ∧
       a * (1 : PentaValue) = a ∧ (0 : PentaValue) * a = 0 ∧ a * (0 : PentaValue) = 0 := by
   exact ⟨one_mul a, mul_one a, MulZeroClass.zero_mul a, MulZeroClass.mul_zero a⟩
+
+#print AddCommMagma
+
+#print AddZeroClass
+
+#print instAddPentaValue
+
+#print instAddCommMagmaPentaValue
+
+#print instAddZeroClassPentaValue

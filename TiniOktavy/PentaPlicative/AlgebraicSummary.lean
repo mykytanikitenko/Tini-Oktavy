@@ -1,3 +1,4 @@
+import TiniOktavy.PentaPlicative.AdditiveClassification
 import TiniOktavy.PentaPlicative.AdditiveStructure
 import TiniOktavy.PentaPlicative.AlgebraicStructure
 

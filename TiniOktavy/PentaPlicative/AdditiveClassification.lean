@@ -92,6 +92,12 @@ theorem no_add_comm_monoid :
   rintro ⟨inst, h_add⟩
   exact no_modelA_add_semigroup inst.toAddCommSemigroup.toAddSemigroup h_add
 
+theorem no_add_semigroup :
+    ¬∃ inst : AddSemigroup PentaValue,
+        @Add.add PentaValue inst.toAdd = TiniOktavy.PentaPlicative.add := by
+  rintro ⟨inst, h_add⟩
+  exact no_modelA_add_semigroup inst h_add
+
 /-- No AddMonoid structure can use Model A addition. -/
 theorem no_add_monoid :
     ¬∃ inst : AddMonoid PentaValue,
@@ -105,5 +111,52 @@ theorem no_add_comm_semigroup :
         @Add.add PentaValue inst.toAdd = TiniOktavy.PentaPlicative.add := by
   rintro ⟨inst, h_add⟩
   exact no_modelA_add_semigroup inst.toAddSemigroup h_add
+
+/--
+Complete additive classification of Model A.
+
+The three weak additive structures are compatible with Model A,
+while every listed associative additive structure is impossible.
+-/
+theorem modelA_additive_classification :
+    (∃ inst : Add PentaValue, @Add.add PentaValue inst = TiniOktavy.PentaPlicative.add) ∧
+      (∃ inst : AddZeroClass PentaValue,
+        @Add.add PentaValue inst.toAdd = TiniOktavy.PentaPlicative.add) ∧
+      (∃ inst : AddCommMagma PentaValue,
+        @Add.add PentaValue inst.toAdd = TiniOktavy.PentaPlicative.add) ∧
+      (¬∃ inst : AddSemigroup PentaValue,
+          @Add.add PentaValue inst.toAdd = TiniOktavy.PentaPlicative.add) ∧
+      (¬∃ inst : AddCommSemigroup PentaValue,
+          @Add.add PentaValue inst.toAdd = TiniOktavy.PentaPlicative.add) ∧
+      (¬∃ inst : AddMonoid PentaValue,
+          @Add.add PentaValue inst.toAdd = TiniOktavy.PentaPlicative.add) ∧
+      (¬∃ inst : AddCommMonoid PentaValue,
+          @Add.add PentaValue inst.toAdd = TiniOktavy.PentaPlicative.add) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · -- Add
+    exact ⟨⟨TiniOktavy.PentaPlicative.add⟩, rfl⟩
+  · -- AddZeroClass
+    let instAdd : Add PentaValue := ⟨TiniOktavy.PentaPlicative.add⟩
+    let instZero : Zero PentaValue := ⟨TiniOktavy.PentaPlicative.zero⟩
+    let inst : AddZeroClass PentaValue :=
+      { toZero := instZero
+        toAdd := instAdd
+        zero_add := TiniOktavy.PentaPlicative.zero_add
+        add_zero := TiniOktavy.PentaPlicative.add_zero }
+    exact ⟨inst, rfl⟩
+  · -- AddCommMagma
+    let instAdd : Add PentaValue := ⟨TiniOktavy.PentaPlicative.add⟩
+    let inst : AddCommMagma PentaValue :=
+      { toAdd := instAdd
+        add_comm := TiniOktavy.PentaPlicative.add_comm }
+    exact ⟨inst, rfl⟩
+  · -- AddSemigroup
+    exact no_add_semigroup
+  · -- AddCommSemigroup
+    exact no_add_comm_semigroup
+  · -- AddMonoid
+    exact no_add_monoid
+  · -- AddCommMonoid
+    exact no_add_comm_monoid
 
 end TiniOktavy.PentaPlicative
