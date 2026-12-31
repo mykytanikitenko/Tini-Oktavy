@@ -19,10 +19,12 @@ A present element with scalar value zero remains distinct from `none`.
 -/
 
 /-- Local left distributivity. -/
+@[expose]
 def LeftLocalDistributive (a b c : PentaValue) : Prop :=
   mul a (add b c) = add (mul a b) (mul a c)
 
 /-- Local right distributivity. -/
+@[expose]
 def RightLocalDistributive (a b c : PentaValue) : Prop :=
   mul (add a b) c = add (mul a c) (mul b c)
 
