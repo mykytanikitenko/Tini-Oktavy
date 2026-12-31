@@ -3,6 +3,9 @@ import TiniOktavy.PentaPlicative.AdditiveStructureClassification
 import TiniOktavy.PentaPlicative.AlgebraicSummary
 import TiniOktavy.PentaPlicative.MultiplicativeStructureClassification
 
+import TiniOktavy.PentaPlicative.LocalDistributivity
+import TiniOktavy.PentaPlicative.OptionLocalDistributivityCharacterization
+
 open TiniOktavy.PentaPlicative
 
 /-!
@@ -120,12 +123,61 @@ example (a : PentaValue) :
       a * (1 : PentaValue) = a ∧ (0 : PentaValue) * a = 0 ∧ a * (0 : PentaValue) = 0 := by
   exact ⟨one_mul a, mul_one a, MulZeroClass.zero_mul a, MulZeroClass.mul_zero a⟩
 
-#print AddCommMagma
+/-! ## Option-Level Local Distributivity -/
 
-#print AddZeroClass
+example (a b c : PentaValue) :
+    LeftLocalDistributive a b c ↔ LeftOptionDistributivityCondition a b c := by
+  exact left_option_local_distributive_iff a b c
 
-#print instAddPentaValue
+example (a b c : PentaValue) :
+    RightLocalDistributive a b c ↔ RightOptionDistributivityCondition a b c := by
+  exact right_option_local_distributive_iff a b c
 
-#print instAddCommMagmaPentaValue
+/-! ## Annihilation and Local Distributivity -/
 
-#print instAddZeroClassPentaValue
+example (a b c : PentaValue) (h : a = none ∨ b = none ∨ c = none) : LeftLocalDistributive a b c :=
+  left_option_distributive_of_absent a b c h
+
+example (a b c : PentaValue) (h : a = none ∨ b = none ∨ c = none) : RightLocalDistributive a b c :=
+  right_option_distributive_of_absent a b c h
+
+/-! ## Present Zero Semantics -/
+
+example (x y z : PentaNumber) (hx : x.value = 0) :
+    LeftLocalDistributive (some x) (some y) (some z) ↔ y.value = z.value :=
+  left_option_present_zero_iff x y z hx
+
+example (x y z : PentaNumber) (hz : z.value = 0) :
+    RightLocalDistributive (some x) (some y) (some z) ↔ x.value = y.value :=
+  right_option_present_zero_iff x y z hz
+
+/-! ## Additive Structural Properties -/
+
+example (a b : PentaValue) :
+    TiniOktavy.PentaPlicative.add a b = TiniOktavy.PentaPlicative.add b a :=
+  TiniOktavy.PentaPlicative.add_comm a b
+
+example (a : PentaValue) : TiniOktavy.PentaPlicative.add none a = a :=
+  TiniOktavy.PentaPlicative.zero_add a
+
+example (a : PentaValue) : TiniOktavy.PentaPlicative.add a none = a :=
+  TiniOktavy.PentaPlicative.add_zero a
+
+/-! ## Multiplication Label Properties -/
+
+example (a b : PentaNumber) : addLabel a.label b.label = addLabel b.label a.label :=
+  addLabel_comm a.label b.label
+
+example (a b c : PentaNumber) :
+    addLabel (addLabel a.label b.label) c.label = addLabel a.label (addLabel b.label c.label) :=
+  addLabel_assoc a.label b.label c.label
+
+/-! ## Option-Level Characterization Consistency -/
+
+example (a b c : PentaValue) :
+    LeftLocalDistributive a b c ↔ LeftOptionDistributivityCondition a b c :=
+  left_option_local_distributive_iff a b c
+
+example (a b c : PentaValue) :
+    RightLocalDistributive a b c ↔ RightOptionDistributivityCondition a b c :=
+  right_option_local_distributive_iff a b c
